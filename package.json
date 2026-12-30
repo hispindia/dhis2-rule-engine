@@ -1,0 +1,63 @@
+{
+  "name": "dhis2-rule-engine",
+  "version": "1.1.0",
+  "description": "Parse and evaluate DHIS2 program rule expressions with Chevrotain, in Node.js, browsers and React Native.",
+  "keywords": [
+    "dhis2",
+    "program-rules",
+    "rule-engine",
+    "chevrotain",
+    "parser",
+    "react-native"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./index.js",
+  "react-native": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./index.d.ts",
+        "default": "./index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      },
+      "default": "./index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "src",
+    "dist",
+    "scripts",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node examples/basic.js",
+    "dev": "nodemon examples/basic.js",
+    "build": "node scripts/build.mjs",
+    "prepack": "npm run build",
+    "prepare": "npm run build",
+    "test": "node test/run.js"
+  },
+  "dependencies": {
+    "chevrotain": "^11.1.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "nodemon": "^3.1.14",
+    "typescript": "^7.1.2"
+  }
+}
