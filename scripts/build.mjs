@@ -1,5 +1,5 @@
 // Builds the CommonJS entry. The ESM entry is index.js itself.
-// Chevrotain 11 is ESM-only, so it is bundled into the CommonJS file to let
+// Chevrotain is ESM-only, so it is bundled into the CommonJS file to let
 // require() work on every supported Node version.
 import { build } from "esbuild";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";

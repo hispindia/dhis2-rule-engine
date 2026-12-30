@@ -1,4 +1,7 @@
 // Public entry point of dhis2-rule-engine.
+// Must stay first: installs missing built-ins before Chevrotain is evaluated.
+import "./src/polyfill.js";
+
 export {
   evaluate,
   evaluateCondition,

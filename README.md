@@ -6,7 +6,7 @@ Evaluates DHIS2 program rule expressions. Works in Node.js 18+, browsers and Rea
 
 ```bash
 npm install dhis2-rule-engine
-# or from the tarball: npm install ./dhis2-rule-engine-1.1.0.tgz
+# or from the tarball: npm install ./dhis2-rule-engine-1.2.0.tgz
 # or from git: npm install git+https://github.com/your-org/dhis2-rule-engine.git
 ```
 
@@ -127,6 +127,16 @@ If a variable is missing or its value is `undefined`, `null` or `""`:
 | `d2:zScoreWFA` | (ageInMonths, weight, sex) | weight-for-age z-score |
 | `d2:zScoreHFA` | (ageInMonths, height, sex) | length/height-for-age z-score |
 | `d2:zScoreWFH` | (height, weight, sex) | weight-for-length/height z-score |
+
+## Supported runtimes
+
+Version 1.2.0 uses Chevrotain 13, which no longer depends on lodash-es. This removes the
+known lodash vulnerabilities reported for the previous dependency, Chevrotain 11.
+Chevrotain 13 uses a few newer JavaScript built-ins: `Object.groupBy`, `Object.hasOwn` and
+`Array.prototype.at`. The package loads `src/polyfill.js` before Chevrotain in both the ESM and
+CommonJS entries; it defines only the ones that are missing. The package therefore still
+supports Node.js 18+, React Native and older browsers. The public API and expression
+behaviour are unchanged.
 
 ## Development
 
